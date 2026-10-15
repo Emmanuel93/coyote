@@ -20,6 +20,13 @@ rules:
     check: { type: regex_present, files: [.github/workflows/ci.yml], pattern: '(?s)go vet.*go test.*coyote standards lint' }
     fix: Revisa .github/workflows/ci.yml
 
+  # El README de la herramienta es su puerta de entrada y su manual: documenta cada
+  # capacidad con ejemplos y diagramas. En un proyecto que usa coyote sigue rigiendo el
+  # tope del default, porque ahí el detalle vive en coyote/ y se cita.
+  - id: R10
+    reason: el README de la herramienta documenta su uso completo con diagramas; en un proyecto que la usa rige el tope del default
+    check: { type: file_max_lines, files: [README.md], max: 500 }
+
   # La especificación de atribución muestra los patrones como ejemplos literales.
   - id: R15
     override:
