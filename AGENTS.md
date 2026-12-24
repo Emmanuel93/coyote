@@ -67,6 +67,7 @@ CLI en Go para contexto versionado, gates humanos, estándar por capas y costo t
 - [dec] audit: coyote audit arma el reporte del mes desde el ledger, las aprobaciones y git; es evidencia, no certificación (ADR-0024)
 - [dec] eval: coyote eval mide el contexto con un golden sin modelos; la CI falla si algo baja más de 2 puntos (ADR-0025)
 - [how] release: make dist es reproducible y escribe SBOM CycloneDX y procedencia SLSA L1; make verify-dist lo prueba (docs/reference/build.md)
+- [dec] pr: coyote pr crea la rama y el PR con gh; aprobar y unir es de una persona en GitHub (ADR-0032)
 
 ## Reglas obligatorias (MUST)
 

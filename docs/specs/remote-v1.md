@@ -1,6 +1,6 @@
 # Remoto v1 — ritmo humano, credenciales, push, pull y web
 
-Estado: nuevo en v0.2.0 · Implementación: `internal/pace`, `internal/auth`, `internal/github`, `internal/usage`, `internal/web` · Decisiones: ADR-0002, ADR-0008
+Estado: nuevo en v0.2.0 · Implementación: `internal/pace`, `internal/auth`, `internal/github`, `internal/ghcli`, `internal/usage`, `internal/web` · Decisiones: ADR-0002, ADR-0008, ADR-0032
 
 ## Principios
 
@@ -50,6 +50,35 @@ El token nunca se escribe en archivos, en el ledger ni en la salida; se muestra 
 6. que el estándar no tenga hallazgos MUST.
 
 Luego espera a ritmo humano y corre `git push` sin `--force` (coyote nunca fuerza). El evento `sync` queda en el ledger y entra en el siguiente `coyote commit`; si no se pudiera escribir, el push igual cuenta como hecho y se avisa. `--no-verify` omite el lint solo para una persona y queda registrado con estado `skip`.
+
+## PR
+
+`coyote pr` crea la rama y el PR con el GitHub CLI (`gh`). Implementación: `internal/ghcli` · Decisión: ADR-0032.
+
+**gh.** Coyote usa el `gh` del PATH. Si no hay, `coyote gh install` baja la versión fijada del release oficial, verifica el SHA-256 del archivo y del binario y la deja en la carpeta de estado, en `bin/`. `coyote pr create` lo hace solo cuando no lo corre un agente. `coyote gh status` dice cuál se usa y de dónde sale la cuenta.
+
+**Rama.** `coyote pr branch <nombre> [--from REF]` crea la rama desde HEAD o desde `REF`; si ya existe, cambia a ella. Rechaza `main`, `master`, `trunk` y `release/*`.
+
+**Crear.** `coyote pr create [--base B] [--title T] [--body-file F] [--sign NOMBRE] [--draft] [--agent A] [--json] [--dry-run]`:
+
+1. exige una rama de trabajo con commits que la base no tenga;
+2. arma el título (el del primer commit) y la descripción (los commits y los archivos), o toma los que recibe. `--body-file -` lee la entrada estándar. `--sign "Coyote RAG"` cierra la descripción con esa firma y la fecha y hora locales;
+3. rechaza un título o una descripción con atribución a IA (R15) o con un secreto escrito (R18);
+4. busca el PR abierto de la rama contra esa base. Si una persona cerró sin unir el de estos mismos commits, se detiene;
+5. publica la rama con las revisiones de `coyote push`;
+6. abre el PR, o devuelve el que ya existía sin tocar su título ni su descripción, y registra el nuevo en el ledger con `pr:<número>`.
+
+**Salida.** `--json` escribe solo el JSON en la salida estándar; los avisos van a la de errores:
+
+```json
+{ "number": 7, "url": "https://github.com/acme/tienda/pull/7", "title": "fix(cobros): tope", "state": "open", "draft": false,
+  "review": "review_required", "author": "coyote-acme", "head": "fix/caso-12", "base": "main", "commit": "4f0c…",
+  "repo": "github.com/acme/tienda", "created": true }
+```
+
+`state` es `open`, `closed` o `merged`; `review`, `approved`, `changes_requested`, `review_required` o vacío. `coyote pr status --json` da lo mismo, con `created` en `false`.
+
+**Cuenta.** El token sale de las fuentes de arriba y va a gh por el entorno. El PR es de la cuenta del token y esa cuenta no puede aprobarlo: para que la persona lo apruebe, define `COYOTE_GITHUB_TOKEN` con una cuenta propia de coyote.
 
 ## pull
 

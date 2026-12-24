@@ -14,4 +14,5 @@ Cómo pasa por el gate (el flujo que menos aprobaciones pide):
 
 1. La sesión principal escribe el diff en `coyote/workstreams/<W>/patch.diff`: una sola propuesta que la persona revisa completa con `coyote review`.
 2. Con la aprobación, pide `git apply coyote/workstreams/<W>/patch.diff` (otra aprobación) y después las pruebas.
-3. Si el gate bloquea, no busques otro camino: explica qué necesitas y espera la decisión.
+3. Para el PR: `coyote pr branch <tipo>/<tema>` antes del commit y `coyote pr create --body-file <descripción.md>` después. Cada uno pide su aprobación. La persona aprueba y une el PR en GitHub.
+4. Si el gate bloquea, no busques otro camino: explica qué necesitas y espera la decisión.

@@ -1,7 +1,7 @@
 ---
 coyote: 1
 repo: coyote
-updated: 2026-10-11
+updated: 2026-12-24
 ---
 # CONTEXT.coyote.md
 how|coyote|registra lo aprendido con coyote note y valida con coyote doctor|-
@@ -45,3 +45,4 @@ dec|ci|gate pr: instrucciones de agentes y órdenes en documentos son R2; ledger
 dec|audit|coyote audit arma el reporte del mes desde el ledger, las aprobaciones y git; es evidencia, no certificación|ADR-0024
 dec|eval|coyote eval mide el contexto con un golden sin modelos; la CI falla si algo baja más de 2 puntos|ADR-0025
 how|release|make dist es reproducible y escribe SBOM CycloneDX y procedencia SLSA L1; make verify-dist lo prueba|docs/reference/build.md
+dec|pr|coyote pr crea la rama y el PR con gh; aprobar y unir es de una persona en GitHub|ADR-0032
