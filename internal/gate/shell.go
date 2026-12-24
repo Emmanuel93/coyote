@@ -610,6 +610,11 @@ func coyoteCheck(args []word) error {
 		if first == "status" {
 			return nil
 		}
+	case "pr", "gh":
+		// status solo lee y nunca instala gh; branch, create e install, no (ADR-0032).
+		if first == "status" {
+			return nil
+		}
 	case "slo":
 		if first == "check" || first == "rules" && (flagOn(rest, "--check", "-check") || flagOn(rest, "--stdout", "-stdout")) {
 			return nil

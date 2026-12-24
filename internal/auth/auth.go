@@ -20,6 +20,8 @@ import (
 	"runtime"
 	"strings"
 	"time"
+
+	"github.com/Emmanuel93/coyote/internal/ghcli"
 )
 
 // Service es el nombre con el que coyote guarda tokens en el llavero.
@@ -46,6 +48,14 @@ var Runner = func(name string, args []string, stdin string) (string, error) {
 
 // LookPath se reemplaza en pruebas.
 var LookPath = exec.LookPath
+
+// findGH es gh en el PATH o, si no está, la copia que instaló coyote (ADR-0032).
+func findGH() (string, error) {
+	if _, err := LookPath("gh"); err == nil {
+		return "gh", nil
+	}
+	return ghcli.Managed()
+}
 
 // GOOS se reemplaza en pruebas.
 var GOOS = runtime.GOOS
@@ -95,8 +105,8 @@ func Token(host string) (string, string, error) {
 			return t, "variable " + env, nil
 		}
 	}
-	if _, err := LookPath("gh"); err == nil {
-		if t, err := Runner("gh", []string{"auth", "token", "--hostname", host}, ""); err == nil && Valid(t) {
+	if gh, err := findGH(); err == nil {
+		if t, err := Runner(gh, []string{"auth", "token", "--hostname", host}, ""); err == nil && Valid(t) {
 			return t, "gh auth token", nil
 		}
 	}

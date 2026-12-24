@@ -2,6 +2,13 @@
 
 Los cambios de cada versión de coyote. Desde 1.0 sigue versionado semántico, con la promesa de [compatibilidad](docs/reference/compatibilidad.md). La evidencia de cada versión, con sus pruebas y revisiones adversariales, está en [docs/releases](docs/releases/).
 
+## [Sin versión]
+
+### Agregado
+
+- `coyote pr branch`, `pr create` y `pr status` crean la rama, abren el PR con su descripción y leen su estado, con `gh` y salida `--json`. Repetir `create` devuelve el mismo PR (ADR-0032).
+- `coyote gh install` instala una versión fija de `gh`, verificada por hash. `coyote pr create` lo hace solo si falta y no lo corre un agente.
+
 ## [1.0.0] — sin publicar
 
 ### Agregado
