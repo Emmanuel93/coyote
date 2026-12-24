@@ -41,6 +41,8 @@ Generada desde la CLI: no se edita a mano. La regenera `COYOTE_UPDATE_DOCS=1 go 
 | [`close`](#coyote-close) | `<W> [--dry-run]` | cierra un workstream con su consumo real desde el ledger |
 | [`push`](#coyote-push) | `[--remote origin] [--agent A] [--dry-run]` | publica con autoría, estándar y ritmo humano revisados |
 | [`pull`](#coyote-pull) | `[--remote origin]` | trae cambios y resume el contexto nuevo |
+| [`pr`](#coyote-pr) | `branch <nombre> \| create [--title T] [--body-file F] [--json] \| status [--json]` | crea la rama, la publica y abre su PR en GitHub con gh; aprobar y unir es de una persona, en GitHub (ADR-0032) |
+| [`gh`](#coyote-gh) | `status \| install` | el GitHub CLI que usa coyote: cuál es, o instala una versión fija verificada por hash (ADR-0032) |
 | [`auth`](#coyote-auth) | `login \| status [--check] \| logout` | token de GitHub en el llavero, nunca en archivos |
 | [`web`](#coyote-web) | `[--addr 127.0.0.1:7410]` | costos, presupuesto, workstreams, gate y SLOs en el navegador, con la visibilidad de D10 (ADR-0019) |
 | [`generate`](#coyote-generate) | `agents [--check]` | genera AGENTS.md desde los documentos coyote |
@@ -759,6 +761,74 @@ trae cambios y resume el contexto nuevo
 uso: coyote pull [--remote origin]
   -remote string
     	remoto de git (default "origin")
+```
+
+## coyote pr
+
+crea la rama, la publica y abre su PR en GitHub con gh; aprobar y unir es de una persona, en GitHub (ADR-0032)
+
+### coyote pr branch
+
+```
+uso: coyote pr branch <nombre> [--from REF]
+  -from string
+    	commit o rama de donde sale (por defecto, HEAD)
+```
+
+### coyote pr create
+
+```
+uso: coyote pr create [--base B] [--title T] [--body-file F] [--sign NOMBRE] [--draft] [--agent A] [--json] [--dry-run]
+  -agent string
+    	agente que lo abre a nombre de la persona
+  -base string
+    	rama que recibe el cambio (por defecto, la del repo)
+  -body-file string
+    	archivo con la descripción, o - para la entrada estándar (por defecto se arma con los commits)
+  -draft
+    	abre el PR como borrador
+  -dry-run
+    	revisa y muestra el PR, sin publicar ni abrir nada
+  -json
+    	salida JSON con número, URL y estado
+  -remote string
+    	remoto de git (default "origin")
+  -repo string
+    	repo de GitHub (owner/repo), si el remoto no lo dice
+  -sign string
+    	cierra la descripción con esta firma y la fecha y hora, por ejemplo "Coyote RAG"
+  -title string
+    	título (por defecto, el del primer commit)
+```
+
+### coyote pr status
+
+```
+uso: coyote pr status [--remote origin] [--repo R] [--base B] [--json]
+  -base string
+    	solo el PR contra esta rama
+  -json
+    	salida JSON
+  -remote string
+    	remoto de git (default "origin")
+  -repo string
+    	repo de GitHub (owner/repo), si el remoto no lo dice
+```
+
+## coyote gh
+
+el GitHub CLI que usa coyote: cuál es, o instala una versión fija verificada por hash (ADR-0032)
+
+### coyote gh status
+
+```
+uso: coyote gh status
+```
+
+### coyote gh install
+
+```
+uso: coyote gh install
 ```
 
 ## coyote auth

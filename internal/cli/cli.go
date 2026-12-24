@@ -77,6 +77,8 @@ func init() {
 		{"close", "<W> [--dry-run]", "cierra un workstream con su consumo real desde el ledger", cmdClose},
 		{"push", "[--remote origin] [--agent A] [--dry-run]", "publica con autoría, estándar y ritmo humano revisados", cmdPush},
 		{"pull", "[--remote origin]", "trae cambios y resume el contexto nuevo", cmdPull},
+		{"pr", "branch <nombre> | create [--title T] [--body-file F] [--json] | status [--json]", "crea la rama, la publica y abre su PR en GitHub con gh; aprobar y unir es de una persona, en GitHub (ADR-0032)", cmdPR},
+		{"gh", "status | install", "el GitHub CLI que usa coyote: cuál es, o instala una versión fija verificada por hash (ADR-0032)", cmdGH},
 		{"auth", "login | status [--check] | logout", "token de GitHub en el llavero, nunca en archivos", cmdAuth},
 		{"web", "[--addr 127.0.0.1:7410]", "costos, presupuesto, workstreams, gate y SLOs en el navegador, con la visibilidad de D10 (ADR-0019)", cmdWeb},
 		{"generate", "agents [--check]", "genera AGENTS.md desde los documentos coyote", cmdGenerate},

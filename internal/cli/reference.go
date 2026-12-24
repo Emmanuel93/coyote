@@ -45,6 +45,7 @@ var subcommands = map[string][]string{
 	"standards": {"lint", "show", "explain", "diff"}, "hub": {"init", "status"}, "attribution": {"check", "scrub"},
 	"gate": {"check", "pr"}, "secrets": {"list", "scan"}, "infra": {"check", "plan", "propose"}, "slo": {"check", "rules"},
 	"get": {"context"}, "repo": {"add", "list", "fetch"}, "ws": {"check", "status", "run", "continue"}, "ci": {"impact"},
+	"pr": {"branch", "create", "status"}, "gh": {"status", "install"},
 	"auth": {"login", "status", "logout"}, "generate": {"agents"}, "hooks": {"install"},
 }
 
